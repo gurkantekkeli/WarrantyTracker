@@ -1,0 +1,78 @@
+Warranty Tracker - Windows Task Scheduler Setup
+
+Create scheduled tasks only after validating
+database access, credentials and email settings.
+
+Application directory:
+
+    C:\WarrantyTracker
+
+1. Weekly inventory and warranty query
+
+Task name:
+    WarrantyTracker-Weekly
+
+Script:
+    weekly_sync.ps1
+
+Suggested schedule:
+    Sunday, 04:00
+
+Use an interactive Windows session where required
+by browser-based warranty providers.
+
+2. Weekly email notification
+
+Task name:
+    WarrantyTracker-DailyNotifications
+
+Script:
+    warranty_notifications.ps1
+
+Suggested schedule:
+    Monday, 08:00
+
+3. Monthly Excel report
+
+Task name:
+    WarrantyTracker-MonthlyReport
+
+Script:
+    monthly_report_task.ps1
+
+Suggested schedule:
+    First day of every month, 08:00
+
+4. Standalone synchronization
+
+Script:
+    auto_sync.ps1
+
+This is optional when the weekly workflow already
+performs synchronization.
+
+Do not create overlapping synchronization jobs.
+
+General settings:
+
+Program:
+    powershell.exe
+
+Arguments:
+    -NoProfile -ExecutionPolicy Bypass -File
+    "C:\WarrantyTracker\SCRIPT_NAME.ps1"
+
+Working directory:
+    C:\WarrantyTracker
+
+Multiple instances:
+    Do not start a new instance.
+
+Use an authorized Windows account with access to
+the required database credentials and files.
+
+The task account must be able to decrypt any
+Windows SecureString credentials used by its script.
+
+Do not publish task credentials or exported tasks
+containing private company information.

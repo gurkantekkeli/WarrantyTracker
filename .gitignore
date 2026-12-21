@@ -1,0 +1,49 @@
+# Credentials and environment
+.env
+.env.*
+!.env.example
+config.json
+*.enc
+*.pem
+*.pfx
+*.p12
+*.key
+*.secret
+
+# Production data
+data/
+logs/
+reports/
+backups/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.xlsx
+*.csv
+*.log
+
+# Local environment
+venv/
+.venv/
+browsers/
+chrome_profile/
+chrome_profiles/
+profiles/
+__pycache__/
+*.pyc
+
+# Build artifacts
+build/
+builds/
+dist/
+*.exe
+*.dll
+*.zip
+*.backup
+*.bak
+
+# IDE settings
+.vscode/
+.idea/
